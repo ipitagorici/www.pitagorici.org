@@ -10,17 +10,30 @@ import {
 } from "lucide-react";
 import Badge from "@/src/app/_components/ui/Badge";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { RowsPhotoAlbum } from "react-photo-album";
+import Lightbox from "yet-another-react-lightbox";
 import "react-photo-album/rows.css";
-import { PastEventDetails } from "@/src/app/_types/PastEventDetails";
-import { api } from "@/src/app/_lib/apiRequest";
+import "yet-another-react-lightbox/styles.css";
 import { formatDate } from "@/src/app/_lib/utils";
+import { buildDataURI } from "@/src/app/_lib/base64decoder";
+import { EventContext } from "./EventContext";
+import Counter from "yet-another-react-lightbox/plugins/counter";
+import Fullscreen from "yet-another-react-lightbox/plugins/fullscreen";
+import Zoom from "yet-another-react-lightbox/plugins/zoom";
+import Slideshow from "yet-another-react-lightbox/plugins/slideshow";
 
-export default function EventDetailsClient({ slug }: { slug: string }) {
+export default function EventDetailsClient() {
   const [showArrowDown, setShowArrowDown] = useState<boolean>(false);
-  const [event, setEvent] = useState<PastEventDetails>()
 
+  const event = useContext(EventContext);
+  const photos = event.foto.immagini.map((picture) => {
+    return {
+      src: picture.contenuto,
+      width: picture.larghezza,
+      height: picture.altezza,
+    };
+  });
   useEffect(() => {
     const timeout = setTimeout(() => {
       setShowArrowDown(true);
@@ -28,23 +41,42 @@ export default function EventDetailsClient({ slug }: { slug: string }) {
     return () => clearTimeout(timeout);
   }, []);
 
-  useEffect(() => {
-    api.get<PastEventDetails>("/past-event/" + slug).then(fetched => {
-      setEvent(fetched)
-    })
-  }, [slug])
+  /* FULLSCREEN settings */
+  const [auto, setAuto] = useState(false)
+  const [currentIndex, setCurrentIndex] = useState<number>(-1);
+  
+  /* ZOOM Plugin Params */
+  const [animationDuration, setAnimationDuration] = useState(500);
+  const [maxZoomPixelRatio, setMaxZoomPixelRatio] = useState(2);
+  const [zoomInMultiplier, setZoomInMultiplier] = useState(2);
+  const [doubleTapDelay, setDoubleTapDelay] = useState(300);
+  const [doubleClickDelay, setDoubleClickDelay] = useState(300);
+  const [doubleClickMaxStops, setDoubleClickMaxStops] = useState(2);
+  const [keyboardMoveDistance, setKeyboardMoveDistance] = useState(50);
+  const [wheelZoomDistanceFactor, setWheelZoomDistanceFactor] = useState(100);
+  const [pinchZoomDistanceFactor, setPinchZoomDistanceFactor] = useState(100);
+  const [scrollToZoom, setScrollToZoom] = useState(true);
+
+  /* SLIDESHOW Plugin Params */
+  const [autoplay, setAutoplay] = useState(false);
+  const [delay, setDelay] = useState(3000);
 
   return (
     <>
-      <FullScreenSection className="items-center justify-center -mt-20">
+      <FullScreenSection
+        id="hero"
+        className="items-center justify-center -mt-20"
+      >
         <div className="bg-black/75 w-full grow flex flex-col gap-3 items-center justify-center relative">
-          {event?.cover && <Image
-            src={event?.cover.contenuto}
-            className="w-full h-full absolute -z-1 object-cover mask-b-from-90% mask-b-to-100%"
-            width={1920}
-            height={1080}
-            alt="cover"
-          />}
+          {event?.cover && (
+            <Image
+              src={event?.cover.contenuto}
+              className="w-full h-full absolute -z-1 object-cover mask-b-from-90% mask-b-to-100%"
+              width={1920}
+              height={1080}
+              alt="cover"
+            />
+          )}
           <Badge className="ring-2 text-sm md:text-lg mb-5">
             <small>
               {event?.localita.nome}, {event?.localita.citta}{" "}
@@ -52,15 +84,24 @@ export default function EventDetailsClient({ slug }: { slug: string }) {
               {formatDate(event?.data)}
             </small>
           </Badge>
-          <h1 className="text-3xl md:text-5xl">{ event?.nome }</h1>
-          {event?.sottotitolo && <p className="text-xl md:text-3xl px-5 text-center">{event?.sottotitolo}</p>}
+          <h1 className="text-3xl md:text-5xl">{event?.nome}</h1>
+          {event?.sottotitolo && (
+            <p className="text-xl md:text-3xl px-5 text-center">
+              {event?.sottotitolo}
+            </p>
+          )}
           <div className="w-[50%] gap-5 lg:gap-0 flex flex-col items-center md:flex-row justify-between pt-10">
-            {event?.videoYT && <Link href={event?.videoYT} className="text-nowrap">
-              <VideoIcon className="inline-block me-2" /> Registrazione dell&apos;evento
-            </Link>}
-            <Link href={""} className="text-nowrap">
-              <PaperclipIcon className="inline-block me-1" /> Locandina
-            </Link>
+            {event?.videoYT && (
+              <Link href={event?.videoYT} className="text-nowrap">
+                <VideoIcon className="inline-block me-2" /> Registrazione
+                dell&apos;evento
+              </Link>
+            )}
+            {event?.locandina && (
+              <Link href={buildDataURI("image/png", event.locandina.contenuto)}>
+                <PaperclipIcon className="inline-block me-2" /> Locandina
+              </Link>
+            )}
           </div>
           {showArrowDown && (
             <Link href="#gallery" className="normal absolute bottom-10">
@@ -72,21 +113,46 @@ export default function EventDetailsClient({ slug }: { slug: string }) {
       <FullScreenSection id="gallery" className="pt-10 px-10 md:px-20 lg:px-50">
         <article>
           <div className="flex flex-col lg:flex-row lg:justify-between lg:items-center">
-            <h2 className="text-2xl md:text-4xl pb-5 w-fit">Galleria</h2>
+            <h2 className="text-2xl md:text-4xl md:pb-5 w-fit">Galleria</h2>
             <p className="text-sm md:text-lg pb-5 w-fit italic">
               <CameraIcon className="scale-75 inline-block" />
-              {event?.foto.crediti.map(each => ` ${ each.nome } ${each.cognome}`).join(",")}
+              {event?.foto.crediti
+                .map((each) => ` ${each.nome} ${each.cognome}`)
+                .join(",")}
             </p>
-          </div>
-          <RowsPhotoAlbum photos={
-            event?.foto?.immagini.map((picture) => {
-              return {
-                src: picture.contenuto,
-                width: picture.larghezza,
-                height: picture.altezza
-              } as { src: string; width: number; height: number; }
-            }
-            ) ?? []} />
+          </div>  
+          <RowsPhotoAlbum
+            componentsProps={{container: {className: "eventGallery"}}}
+            photos={photos}
+            onClick={({ index }) => setCurrentIndex(index)}
+          />
+          <Lightbox
+            index={currentIndex}
+            slides={photos}
+            fullscreen={{ auto }}
+            open={currentIndex >= 0}
+            close={() => setCurrentIndex(-1)}
+            plugins={[Counter, Fullscreen, Zoom, Slideshow]}
+            animation={{ zoom: animationDuration }}
+            counter={{
+              container: {
+                className: "fs-6",
+                style: { top: 0, bottom: "unset" },
+              },
+            }}
+            slideshow={{ autoplay, delay }}
+            zoom={{
+              maxZoomPixelRatio,
+              zoomInMultiplier,
+              doubleTapDelay,
+              doubleClickDelay,
+              doubleClickMaxStops,
+              keyboardMoveDistance,
+              wheelZoomDistanceFactor,
+              pinchZoomDistanceFactor,
+              scrollToZoom,
+            }}
+          />
         </article>
       </FullScreenSection>
     </>

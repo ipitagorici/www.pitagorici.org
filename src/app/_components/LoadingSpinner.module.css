@@ -1,0 +1,14 @@
+.spinner {
+    width: 64px;
+    transform-origin: center 34px;
+    animation: spinning 2s linear infinite;
+}
+
+@keyframes spinning {
+    from {
+        -webkit-transform: rotate(0deg);
+    }
+    to {
+        -webkit-transform: rotate(360deg);
+    }
+}

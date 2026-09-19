@@ -1,4 +1,5 @@
 "use client"
+
 interface Array<T> {
 /**
   * Divides an array in `block` parts, each having a size calculated as `array.length / block`.

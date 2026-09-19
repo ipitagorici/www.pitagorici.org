@@ -171,6 +171,13 @@ a:not(.normal):hover::after {
   gap: 1em;
 }
 
+.eventGallery img:hover {
+    opacity: .7;
+    filter: brightness(1.2);
+    transition: all .1s ease-in-out;
+    border: 2px solid var(--accent);
+}
+
 [class*="accentify"]::before {
 	content: '';
   width: 100px;

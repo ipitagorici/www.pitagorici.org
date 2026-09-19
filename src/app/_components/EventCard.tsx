@@ -29,7 +29,7 @@ export default function EventCard({
         mostRecent && "accentify lg:flex lg:flex-row",
       )}
     >
-      <Link href={"/rassegne/" + eventInsight?.id}>
+      <Link href={"/rassegne/" + eventInsight?.id + "#hero"}>
         <Image
           src={eventInsight?.cover?.contenuto ?? defaultCover.src}
           alt={eventInsight?.nome + " thumbnail"}
@@ -53,7 +53,7 @@ export default function EventCard({
           </p>
           <h3 className="text-2xl mt-3">{eventInsight?.nome}</h3>
           {eventInsight?.sottotitolo && (
-            <p className="text-lg">{eventInsight.sottotitolo}</p>
+            <p className="text-lg text-white">{eventInsight.sottotitolo}</p>
           )}
         </div>
       </Link>

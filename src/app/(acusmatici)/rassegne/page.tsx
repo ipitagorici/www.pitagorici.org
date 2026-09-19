@@ -1,30 +1,19 @@
-"use client";
-import { cn } from "../../_lib/utils";
-import EventCard from "../../_components/EventCard";
 import { PastEventDetails } from "../../_types/PastEventDetails";
-import { useEffect, useState } from "react";
 import { api } from "../../_lib/apiRequest";
+import PastEventListClient from "./PastEventListClient";
+import { PastEventListContext } from "./PastEventListContext";
 
-export default function EventsList() {
-  const [events, setEvents] = useState<PastEventDetails[]>([])
-  useEffect(() => {
-    api.get<PastEventDetails[]>("/past-events").then(events => {
-      const sorted = events.toSorted((e1, e2) => new Date(e2.data).getTime() - new Date(e1.data).getTime());
-      setEvents(sorted)
-    })
-  }, [])
+export default async function EventsList() {
+  const dateComparer = (d1: Date, d2: Date) => d2.getTime() - d1.getTime()
+  const events = (await api.get<PastEventDetails[]>("/past-events"))
+    .toSorted((e1, e2) => dateComparer(new Date(e1.data), new Date(e2.data)))
   return (
     <div className="-z-2">
-      <h1 className="text-5xl text-center mt-15">I nostri eventi</h1>
-      <hr className="w-0 mx-auto py-5" />
-      <section
-        className={cn(
-          "px-10 gap-4 w-full",
-          "md:mx-auto md:px-0 grid grid-cols-1 xl:grid-cols-2 xl:gap-5 md:w-[75%]",
-        )}
-      >
-        {events.map((evt) => <EventCard className="m-auto" mostRecent={evt === events[0]} key={evt.id} eventInsight={evt} />)}
-      </section>
+      <PastEventListContext value={events}>
+        <h1 className="text-5xl text-center mt-15">I nostri eventi</h1>
+        <hr className="w-0 mx-auto py-5"/>
+        {events.length > 0 ? <PastEventListClient /> : "Nessun evento trovato!"}
+      </PastEventListContext>
     </div>
   );
 }

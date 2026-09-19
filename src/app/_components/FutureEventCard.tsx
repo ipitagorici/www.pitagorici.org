@@ -1,19 +1,16 @@
 "use client";
 import Image from "next/image";
 import { CalendarClockIcon, MapIcon, NotebookPenIcon } from "lucide-react";
+import { FutureEvent } from "../_types/FutureEvent";
+import { cn } from "../_lib/utils";
 
-export default function FutureEventCard({
-  id,
-  className,
-  eventInsight,
-}: {
-  id?: string;
-  className?: string;
-  eventInsight?: any;
-}) {
+type FutureEventCardProps = React.ComponentProps<'article'> & { eventInsight: FutureEvent }
+
+export default function FutureEventCard(props: FutureEventCardProps) {
+  const { eventInsight, className, ...articleProps } = props;
   const DEFAULT_SIZE = 1000;
   return (
-    <article className="w-full flex flex-col xl:flex-row">
+    <article className={cn(className, "w-full flex flex-col xl:flex-row")} {...articleProps}>
       <div className="bg-black xl:min-w-[30%] my-auto mx-auto xl:mx-0 xl:my-0">
         <Image
           src={"/imgs/locandina-sample.png"}
@@ -24,34 +21,36 @@ export default function FutureEventCard({
         />
       </div>
       <div className="bg-black grow rounded-b-lg flex flex-col xl:rounded-b-none xl:rounded-e-lg p-10">
-        <h3 className="text-xl md:text-2xl lg:text-3xl">Estasi Pitagorica</h3>
+        <h3 className="text-xl md:text-2xl lg:text-3xl">{eventInsight.nome}</h3>
         <p className="text-md md:text-xl lg:text-2xl">
-          L'eterno spettacolo della Matematica
+          {eventInsight.sottotitolo}
         </p>
         <p className="text-md md:text-lg lg:text-xl mt-5 lg:mt-10 text-balance">
-          Descrizione dell'evento / Programma (non troppo lunga) Lorem ipsum
-          dolor sit amet consectetur adipisicing elit. Reprehenderit ipsa, earum
-          animi assumenda cum a cupiditate corrupti at esse minima, aut non fuga
-          odit laudantium incidunt ullam temporibus qui excepturi?
+          {eventInsight.descrizione}
         </p>
         <div className="mt-10 xl:mt-auto flex flex-col gap-5 lg:gap-0">
           <p className="text-md md:text-xl lg:text-xl flex flex-col lg:flex-none lg:inline-block">
             <strong>
-              <CalendarClockIcon className="inline-block" /> Quando?
+              <CalendarClockIcon className="inline-block" />
             </strong>
-            <span className="ms-0 lg:ms-5">Quando mi pare</span>
+            <span className="ms-0 lg:ms-5">{ eventInsight.data }</span>
           </p>
           <p className="text-md md:text-xl lg:text-xl flex flex-col lg:flex-none lg:inline-block">
             <strong>
-              <MapIcon className="inline-block" /> Dove?
+              <MapIcon className="inline-block" />
             </strong>
-            <span className="ms-0 lg:ms-5">Dove mi pare</span>
+            <span className="ms-0 lg:ms-5">{eventInsight.localita.nome}, {eventInsight.localita.via} - {eventInsight.localita.citta}</span>
           </p>
           <p className="text-md md:text-xl lg:text-xl flex flex-col lg:flex-none lg:inline-block">
-            <strong>
-              <NotebookPenIcon className="inline-block" /> Ulteriori info
-            </strong>
-            <span className="ms-0 lg:ms-5">Se mi pare</span>
+            {
+              eventInsight?.link_prenotazione && 
+              <>
+                <strong>
+                  <NotebookPenIcon className="inline-block" /> Ulteriori info
+                </strong>
+                <span className="ms-0 lg:ms-5">{eventInsight?.link_prenotazione}</span>
+              </>
+            }
           </p>
         </div>
       </div>

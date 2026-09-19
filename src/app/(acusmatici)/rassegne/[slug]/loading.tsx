@@ -1,3 +1,5 @@
+import LoadingSpinner from "@/src/app/_components/LoadingSpinner";
+
 export default function LoadingDetails() {
-    return <h1>Loading....</h1>
+  return <LoadingSpinner loadingMessage="Caricando..."  />
 } 
