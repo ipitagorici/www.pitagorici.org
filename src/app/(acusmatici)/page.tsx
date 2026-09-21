@@ -4,7 +4,6 @@ import Image from "next/image";
 import Brand from "../_components/Brand";
 import DailyCarousel from "../_components/DailyCarousel";
 import useViewportSize from "../_lib/useViewportSize";
-import { RowsPhotoAlbum } from "react-photo-album";
 import "react-photo-album/rows.css";
 import { api } from "../_lib/apiRequest";
 import { Article } from "../_types/Article";

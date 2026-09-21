@@ -33,7 +33,11 @@ export default function RootLayout({
     <html
       lang="it"
       className={`${interFont.variable} h-full antialiased`}
+      
     >
+      <head>
+        <link rel="icon" type="image/x-icon" href="/imgs/tetraktys_nowriting.png"/>
+      </head>
       <body className="min-h-full flex flex-col overflow-x-hidden">
         <ClickSpark sparkColor="#ffffff"
           sparkSize={10}

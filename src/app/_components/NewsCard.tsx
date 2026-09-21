@@ -2,7 +2,6 @@ import Image from "next/image";
 import { cn, formatDate } from "../_lib/utils";
 import { Article } from "../_types/Article";
 import { TriangleIcon } from "lucide-react";
-import { buildDataURI } from "../_lib/base64decoder";
 import Link from "next/link";
 
 type NewsCardProps = React.ComponentProps<'blockquote'> & { article: Article }
@@ -13,7 +12,7 @@ export default function NewsCard(props: NewsCardProps) {
   return (
     <blockquote
       className={cn(
-        "border rounded-lg bg-black/75 p-5 block mx-10 h-[200px]",
+        "border rounded-lg bg-black/75 p-5 block mx-10",
         className,
       )}
       {...otherProps}
@@ -28,7 +27,7 @@ export default function NewsCard(props: NewsCardProps) {
             height={iconMaxSize}
           />
         )}
-        <p className={`italic max-w-100 max-h-[${iconMaxSize}px] line-clamp-3 text-ellipsis text-lg`}>
+        <p className={`italic max-w-100 max-h-[${iconMaxSize}px] line-clamp-3 text-ellipsis md:text-lg`}>
           {article.estratto}
         </p>
       </header>

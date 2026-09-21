@@ -1,4 +1,4 @@
-const API_BASE = "http://localhost:3005/api";
+const API_BASE = process.env.REMOTE_API_BASE ?? "http://localhost:3005/api";
 
 export type APIMethod = "GET" | "POST" | "PUT" | "DELETE";
 

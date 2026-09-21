@@ -84,7 +84,7 @@ export default function EventDetailsClient() {
               {formatDate(event?.data)}
             </small>
           </Badge>
-          <h1 className="text-3xl md:text-5xl">{event?.nome}</h1>
+          <h1 className="text-3xl md:text-5xl text-center">{event?.nome}</h1>
           {event?.sottotitolo && (
             <p className="text-xl md:text-3xl px-5 text-center">
               {event?.sottotitolo}
@@ -113,14 +113,15 @@ export default function EventDetailsClient() {
       <FullScreenSection id="gallery" className="pt-10 px-10 md:px-20 lg:px-50">
         <article>
           <div className="flex flex-col lg:flex-row lg:justify-between lg:items-center">
-            <h2 className="text-2xl md:text-4xl md:pb-5 w-fit">Galleria</h2>
-            <p className="text-sm md:text-lg pb-5 w-fit italic">
+            <h2 className="text-2xl md:text-4xl w-fit">Galleria</h2>
+            <p className="text-sm md:text-lg pb-3 lg:pb-0 w-fit italic">
               <CameraIcon className="scale-75 inline-block" />
               {event?.foto.crediti
                 .map((each) => ` ${each.nome} ${each.cognome}`)
                 .join(",")}
             </p>
-          </div>  
+          </div>
+          <p className="pb-5">Clicca su una foto per ingrandirla!</p>
           <RowsPhotoAlbum
             componentsProps={{container: {className: "eventGallery"}}}
             photos={photos}

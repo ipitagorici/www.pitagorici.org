@@ -12,3 +12,5 @@ export default async function EventDetails({ params }: {
     <EventDetailsClient />
   </EventContext>
 }
+
+export const dynamic = "force-dynamic";

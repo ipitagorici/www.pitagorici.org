@@ -17,3 +17,5 @@ export default async function EventsList() {
     </div>
   );
 }
+
+export const dynamic = "force-dynamic";
