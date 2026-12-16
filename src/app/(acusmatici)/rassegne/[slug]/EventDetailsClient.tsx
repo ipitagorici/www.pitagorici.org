@@ -121,7 +121,7 @@ export default function EventDetailsClient() {
                 .join(",")}
             </p>
           </div>
-          <p className="pb-5">Clicca su una foto per ingrandirla!</p>
+          <p className="pb-5">Clicca una foto per ingrandirla!</p>
           <RowsPhotoAlbum
             componentsProps={{container: {className: "eventGallery"}}}
             photos={photos}
