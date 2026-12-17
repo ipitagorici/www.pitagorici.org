@@ -27,7 +27,7 @@ export default function Home() {
       <FullScreenSection id="hero" className="flex-row text-center justify-center relative">
         <video
           src={"/videos/background.mp4"}
-          autoPlay loop muted
+          playsInline autoPlay loop muted
           className="absolute w-full h-full object-cover opacity-20 bg-black -top-20 mask-b-from-90% mask-b-to-100%" />
         <Brand className="z-2 px-3 md:px-0" size="xl" direction={viewportSizeObj.isAboveThreshold("lg") ? "horizontal" : "vertical"} />
       </FullScreenSection>
