@@ -28,7 +28,7 @@ export default function Home() {
         <video
           src={"/videos/background.mp4"}
           playsInline autoPlay loop muted
-          className="absolute w-full h-full object-cover opacity-20 bg-black -top-20 mask-b-from-90% mask-b-to-100%" />
+          className="absolute w-full h-full object-cover opacity-20 bg-black md:-top-20 mask-b-from-90% mask-b-to-100%" />
         <Brand className="z-2 px-3 md:px-0" size="xl" direction={viewportSizeObj.isAboveThreshold("lg") ? "horizontal" : "vertical"} />
       </FullScreenSection>
       <FullScreenSection className="bg-black align-center justify-center grid grid-cols-1 lg:grid-cols-12 lg:gap-20 w-full px-10 lg:px-30 2xl:px-50">
