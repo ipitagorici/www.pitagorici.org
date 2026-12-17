@@ -110,7 +110,7 @@ export default function EventDetailsClient() {
           )}
         </div>
       </FullScreenSection>
-      <FullScreenSection id="gallery" className="pt-10 px-5 md:px-20 lg:px-50">
+      <FullScreenSection id="gallery" className="pt-10 px-5 sm:px-10">
         <article>
           <div className="flex flex-col lg:flex-row lg:justify-between lg:items-center">
             <h2 className="text-2xl md:text-4xl w-fit">Galleria</h2>
@@ -123,6 +123,7 @@ export default function EventDetailsClient() {
           </div>
           <p className="pb-5">Clicca una foto per ingrandirla!</p>
           <RowsPhotoAlbum
+            spacing={2}
             componentsProps={{container: {className: "eventGallery"}}}
             photos={photos}
             onClick={({ index }) => setCurrentIndex(index)}

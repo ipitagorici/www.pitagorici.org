@@ -1,13 +1,18 @@
-import { PropsWithChildren } from "react"
-import { twMerge } from "tailwind-merge"
+import { PropsWithChildren } from "react";
+import { cn } from "../_lib/utils";
 
-type FullScreenSectionProps = {
-    id?: string,
-    className?: string
-} & PropsWithChildren
+type FullScreenSectionProps = PropsWithChildren<
+  React.ComponentProps<"section">
+>;
 
-export default function FullScreenSection({ id, className, children }: FullScreenSectionProps) {
-    return <section {...(id ? { id } : {})} className={twMerge("min-h-dvh flex flex-col", className || "")}>
-        { children }
+export default function FullScreenSection(props: FullScreenSectionProps) {
+  const { className, children, ...otherProps } = props;
+  return (
+    <section
+      className={cn("min-h-dvh flex flex-col", className ?? "")}
+      {...otherProps}
+    >
+      { children }
     </section>
+  );
 }
