@@ -13,7 +13,7 @@ import "@/src/app/_lib/dateUtils"
 import Link from "next/link";
 
 export default function Home() {
-  const logoSize = { width: 512, height: 256 }
+  const logoSize = { width: 256, height: 256 }
   const viewportSizeObj = useViewportSize()
   const [ articles, setArticles ] = useState<Article[]>([])
   useEffect(() => {
@@ -43,7 +43,7 @@ export default function Home() {
             <p>L&apos;obiettivo è quello di <b>divulgare</b> la conoscenza scientifica in forma di spettacolo, unendo all’<b>indagine matematica</b> il fascino della <b>musica</b> e della <b>poesia</b>, suscitando nel pubblico quel senso di <b>stupore</b> che contraddistingue la <b>bellezza della scoperta</b>.</p>
             <p>Protagonisti di questo viaggio sono <b>studenti</b> ed <b>ex studenti</b> dell&apos;Istituto Tecnico Tecnologico &ldquo;Blaise Pascal&rdquo; di Cesena che, dialogando con i <b>docenti</b>, affrontano con <b>passione</b> e <b>competenza</b> questioni scientifiche che riflettono la <b>complessità</b> del reale e le <b>sfide</b> della nostra contemporaneità.</p>
           </div>
-          <Link className="pt-5 w-fit" href={"/chi-siamo"}>Scopri di più!</Link>
+          <Link className="pt-5 w-fit mx-auto text-center" href={"/chi-siamo"}>Scopri di più!</Link>
         </article>
         <div className="lg:col-span-7 my-10 lg:my-auto grid grid-cols-1 gap-5 place-content-center place-items-center">
           <Image src="/imgs/home/teatro.jpg" alt="Teatro Petrella" width={imagesSize} height={imagesSize} style={{ boxShadow: "7px 7px 0px var(--accent)" }}/>

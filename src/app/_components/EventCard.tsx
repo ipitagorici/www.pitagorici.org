@@ -46,15 +46,16 @@ export default function EventCard({
             <span className="text-center align-middle">
               <MapPinIcon className="inline" /> {eventInsight?.localita.nome}, {eventInsight?.localita.citta}
             </span>
-            <span className="hidden">{" "} | {" "}</span>
             <span className="text-nowrap content-center">
               <CalendarDays className="inline" /> {formatDate(eventInsight?.data)}
             </span>
           </p>
-          <h3 className="text-2xl mt-3">{eventInsight?.nome}</h3>
-          {eventInsight?.sottotitolo && (
-            <p className="text-lg text-white">{eventInsight.sottotitolo}</p>
-          )}
+          <div className="mt-5 lg:mt-0">
+            <h3 className="text-2xl">{eventInsight?.nome}</h3>
+            {eventInsight?.sottotitolo && (
+              <p className="text-lg text-white">{eventInsight.sottotitolo}</p>
+            )}
+          </div>
         </div>
       </Link>
     </article>
