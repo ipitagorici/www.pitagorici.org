@@ -8,13 +8,13 @@ export default async function EventsList() {
   const events = (await api.get<PastEventDetails[]>("/past-events"))
     .toSorted((e1, e2) => dateComparer(new Date(e1.data), new Date(e2.data)))
   return (
-    <div className="-z-2">
-      <PastEventListContext value={events}>
+    <PastEventListContext value={events}>
+      <section className="px-10">
         <h1 className="text-5xl text-center mt-15">I nostri eventi</h1>
         <hr className="w-0 mx-auto py-5"/>
         {events.length > 0 ? <PastEventListClient /> : "Nessun evento trovato!"}
-      </PastEventListContext>
-    </div>
+      </section>
+    </PastEventListContext>
   );
 }
 

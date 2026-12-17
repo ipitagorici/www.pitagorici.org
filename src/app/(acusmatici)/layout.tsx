@@ -6,7 +6,6 @@ import ClickSpark from "../_components/ClickSpark";
 import Footer from "../_components/Footer";
 import { CustomLinkType } from "../_types/CustomLinkType";
 import { CalendarClockIcon, HomeIcon, PersonStandingIcon, TheaterIcon } from "lucide-react";
-import Grainient from "../_components/background/Grainient";
 
 const interFont = Inter({
   variable: "--font-inter",
@@ -38,7 +37,7 @@ export default function RootLayout({
       <head>
         <link rel="icon" type="image/x-icon" href="/imgs/tetraktys_nowriting.png"/>
       </head>
-      <body className="min-h-full flex flex-col overflow-x-hidden">
+      <body className="min-h-full flex flex-col overflow-x-hidden relative">
         <ClickSpark sparkColor="#ffffff"
           sparkSize={10}
           sparkRadius={15}
@@ -46,30 +45,6 @@ export default function RootLayout({
           duration={1000}
           easing="ease-out"
           extraScale={2}>
-          <Grainient className="-z-10 fixed top-0 right-0 left-0"
-            color1="#00052d"
-            color2="#4a4131"
-            color3="#bb5c6c"
-            timeSpeed={1.1}
-            colorBalance={0.4}
-            warpStrength={0}
-            warpFrequency={11}
-            warpSpeed={2}
-            warpAmplitude={70}
-            blendAngle={0}
-            blendSoftness={0.3}
-            rotationAmount={500}
-            noiseScale={2}
-            grainAmount={0.1}
-            grainScale={2}
-            grainAnimated={false}
-            contrast={1.5}
-            gamma={1.45}
-            saturation={1}
-            centerX={0}
-            centerY={0}
-            zoom={0.9}
-          />
           <Navbar links={appLinks} />
           <main className="grow -z-1">
             {children}

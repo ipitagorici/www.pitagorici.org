@@ -24,8 +24,12 @@ export default function Home() {
   const imagesSize = 512;
   return (
     <>
-      <FullScreenSection id="hero" className="flex-row text-center justify-center">
-        <Brand size="xl" direction={viewportSizeObj.isAboveThreshold("lg") ? "horizontal" : "vertical"} />
+      <FullScreenSection id="hero" className="flex-row text-center justify-center relative">
+        <video
+          src={"/videos/background.mp4"}
+          autoPlay loop muted
+          className="absolute w-full h-full object-cover opacity-20 bg-black -top-20 mask-b-from-90% mask-b-to-100%" />
+        <Brand className="z-2 px-3 md:px-0" size="xl" direction={viewportSizeObj.isAboveThreshold("lg") ? "horizontal" : "vertical"} />
       </FullScreenSection>
       <FullScreenSection className="bg-black align-center justify-center grid grid-cols-1 lg:grid-cols-12 lg:gap-20 w-full px-10 lg:px-30 2xl:px-50">
         <article className="lg:col-span-5 flex flex-col justify-center lg:pb-30">
@@ -46,7 +50,7 @@ export default function Home() {
           <Image src="/imgs/home/gruppo.jpg" alt="Gruppo a Rocca Ravaldino" width={imagesSize} height={imagesSize} style={{ boxShadow: "7px 7px 0px var(--accent)" }}/>
         </div>
       </FullScreenSection>
-      <FullScreenSection className="justify-center content-center">
+      <FullScreenSection className="justify-center content-center py-10 lg:py-0">
         <h3 className="text-2xl text-center">
           DICONO DI NOI
           <br className="my-2" />

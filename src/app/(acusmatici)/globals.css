@@ -206,6 +206,12 @@ a:not(.normal):hover::after {
     top: -70px;
 }
 
+body {
+    background: linear-gradient(180deg, #081b30, #050099) no-repeat;
+    background-size: cover;
+    background-attachment: fixed
+}
+
 @layer base {
     * {
         @apply border-border outline-ring/50;

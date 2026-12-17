@@ -77,16 +77,16 @@ export default function EventDetailsClient() {
               alt="cover"
             />
           )}
-          <Badge className="ring-2 text-sm md:text-lg mb-5">
+          <Badge className="text-center mx-3 ring-2 text-sm md:text-lg mb-5">
             <small>
-              {event?.localita.nome}, {event?.localita.citta}{" "}
-              <TriangleIcon className="scale-75 inline-block pb-1 text-accent motion-safe:animate-pulse" />{" "}
+              {event?.localita.nome}, {event?.localita.citta}{" "}<br className="sm:hidden"/>
+              <TriangleIcon className="scale-75 inline-block pb-1 text-accent motion-safe:animate-pulse" />{" "}<br className="sm:hidden"/>
               {formatDate(event?.data)}
             </small>
           </Badge>
-          <h1 className="text-3xl md:text-5xl text-center">{event?.nome}</h1>
+          <h1 className="text-2xl sm:text-3xl md:text-5xl text-center">{event?.nome}</h1>
           {event?.sottotitolo && (
-            <p className="text-xl md:text-3xl px-5 text-center">
+            <p className="text-lg sm:text-xl md:text-3xl px-5 text-center">
               {event?.sottotitolo}
             </p>
           )}
@@ -110,7 +110,7 @@ export default function EventDetailsClient() {
           )}
         </div>
       </FullScreenSection>
-      <FullScreenSection id="gallery" className="pt-10 px-10 md:px-20 lg:px-50">
+      <FullScreenSection id="gallery" className="pt-10 px-5 md:px-20 lg:px-50">
         <article>
           <div className="flex flex-col lg:flex-row lg:justify-between lg:items-center">
             <h2 className="text-2xl md:text-4xl w-fit">Galleria</h2>

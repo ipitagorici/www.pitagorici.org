@@ -18,7 +18,9 @@ export default function Navbar({ links }: { links: CustomLinkType[] }) {
   return (
     <nav className="relative bg-black py-2 px-10 w-full xl:w-[80%] mx-auto sticky top-0 xl:top-5 xl:rounded-lg flex flex-col lg:flex-row lg:justify-between z-1">
       <div className="flex justify-between items-center lg:inline-block">
-        <Brand direction="horizontal" size="sm" />
+        <Link href={"/"} className="normal">
+          <Brand direction="horizontal" size="sm" />
+        </Link>
         <button
           className="lg:hidden cursor-pointer"
           onClick={() => {
