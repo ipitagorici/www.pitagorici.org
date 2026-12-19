@@ -50,7 +50,7 @@ export default function Home() {
           <Image src="/imgs/home/gruppo.jpg" alt="Gruppo a Rocca Ravaldino" width={imagesSize} height={imagesSize} style={{ boxShadow: "7px 7px 0px var(--accent)" }}/>
         </div>
       </FullScreenSection>
-      <FullScreenSection className="justify-center content-center py-10 lg:py-0">
+      <FullScreenSection className="justify-center content-center py-10">
         <h3 className="text-2xl text-center">
           DICONO DI NOI
           <br className="my-2" />
